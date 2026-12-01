@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import asyncio
 import uuid
-from collections.abc import AsyncIterator
+from collections.abc import AsyncGenerator
 from contextlib import asynccontextmanager
 from datetime import UTC, datetime, timedelta
 from typing import Any, Final, Protocol
@@ -124,7 +124,7 @@ async def _force_failed(job_store: _JobStore, job_id: str, error: str) -> None:
 
 
 @asynccontextmanager
-async def job_terminal_state(job_store: _JobStore, job_id: str, *, label: str) -> AsyncIterator[None]:
+async def job_terminal_state(job_store: _JobStore, job_id: str, *, label: str) -> AsyncGenerator[None]:
     """Guarantee a job never remains non-terminal once its task has ended.
 
     Enumerating exception types in a fire-and-forget task's ``except`` clause is a

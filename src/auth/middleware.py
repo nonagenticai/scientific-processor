@@ -95,7 +95,7 @@ import logging
 import os
 import re
 import time
-from collections.abc import Awaitable, Callable, Iterator
+from collections.abc import Awaitable, Callable, Generator
 from typing import Any
 
 import httpx
@@ -466,7 +466,7 @@ def _is_valid_tenant_id(tenant_id: str) -> bool:
 @contextlib.contextmanager
 def _bind_identity(
     tenant_id: str, tenant_source: str, license_id: str | None, license_token: str | None
-) -> Iterator[None]:
+) -> Generator[None]:
     """Bind the request's tenant, its provenance AND its licence for the call.
 
     They are set and reset TOGETHER on purpose. ``context.tenant_id_var`` drives
